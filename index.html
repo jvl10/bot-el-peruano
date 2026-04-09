@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conversor de oficio/memorando a tabla</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #1e293b;
+        --muted: #64748b;
+        --primary: #2563eb;
+        --border: #dbe3ee;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.25rem;
+        box-shadow: 0 10px 30px rgb(15 23 42 / 8%);
+      }
+
+      h1 {
+        margin-top: 0;
+        font-size: clamp(1.4rem, 2vw, 2rem);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .controls {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .file-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+
+      input[type="file"] {
+        padding: 0.4rem;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        background: #f8fafc;
+      }
+
+      button {
+        border: none;
+        border-radius: 10px;
+        padding: 0.65rem 1rem;
+        cursor: pointer;
+        background: var(--primary);
+        color: #fff;
+        font-weight: 600;
+      }
+
+      button.secondary {
+        background: #0f172a;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .status {
+        margin-top: 0.5rem;
+        min-height: 1.5rem;
+      }
+
+      .table-wrap {
+        margin-top: 1rem;
+        overflow: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 0.6rem;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #eff6ff;
+        position: sticky;
+        top: 0;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 200px;
+        margin-top: 0.75rem;
+        padding: 0.65rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        resize: vertical;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.7.1/mammoth.browser.min.js" defer></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Sube un oficio o memorando y conviértelo en tabla</h1>
+        <p class="muted">
+          La app detecta pares <strong>campo: valor</strong> (por ejemplo,
+          <em>Asunto: Solicitud</em>) y organiza el resto en filas por párrafos.
+        </p>
+
+        <div class="controls">
+          <div class="file-row">
+            <input id="fileInput" type="file" accept=".txt,.md,.doc,.docx" />
+            <button id="processBtn">Convertir a tabla</button>
+            <button id="downloadBtn" class="secondary" disabled>Descargar CSV</button>
+          </div>
+          <label for="manualText" class="muted">O pega el texto del documento:</label>
+          <textarea
+            id="manualText"
+            placeholder="Pega aquí el contenido de tu oficio o memorando..."
+          ></textarea>
+          <div id="status" class="status muted"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="resultTable" class="hidden">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Campo</th>
+                <th>Valor</th>
+                <th>Origen</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
